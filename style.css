@@ -1,0 +1,660 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+}
+
+/* ---------------- HOME PAGE ---------------- */
+
+.home-page{
+    background:linear-gradient(135deg,#ffd6e7,#ffb6d5,#ffcce5);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    text-align:center;
+    z-index:2;
+}
+
+.title{
+    font-family:'Pacifico',cursive;
+    font-size:50px;
+    color:#ff1493;
+    margin-bottom:20px;
+}
+
+.subtitle{
+    font-size:22px;
+    color:#d63384;
+    margin-bottom:25px;
+}
+
+.tap{
+    margin-top:25px;
+    color:#d63384;
+    font-size:20px;
+    font-weight:bold;
+}
+
+/* HEART */
+
+.heart{
+    width:170px;
+    height:170px;
+    background:#ff2d75;
+    transform:rotate(-45deg);
+    margin:auto;
+    position:relative;
+    cursor:pointer;
+    animation:beat 1s infinite;
+    box-shadow:0 0 30px #ff4d94;
+}
+
+.heart::before,
+.heart::after{
+    content:"";
+    width:170px;
+    height:170px;
+    background:#ff2d75;
+    border-radius:50%;
+    position:absolute;
+}
+
+.heart::before{
+    top:-85px;
+    left:0;
+}
+
+.heart::after{
+    left:85px;
+    top:0;
+}
+
+.heart{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:70px;
+    color:white;
+}
+
+.heart span{
+    transform:rotate(45deg);
+}
+
+/* HEART ANIMATION */
+
+@keyframes beat{
+
+0%{
+transform:rotate(-45deg) scale(1);
+}
+
+50%{
+transform:rotate(-45deg) scale(1.12);
+}
+
+100%{
+transform:rotate(-45deg) scale(1);
+}
+
+}
+
+/* FLOATING HEARTS */
+
+.hearts{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+pointer-events:none;
+overflow:hidden;
+}
+
+.hearts span{
+position:absolute;
+bottom:-100px;
+font-size:35px;
+animation:float 12s linear infinite;
+}
+
+.hearts span:nth-child(1){left:5%;animation-delay:0s;}
+.hearts span:nth-child(2){left:20%;animation-delay:2s;}
+.hearts span:nth-child(3){left:35%;animation-delay:4s;}
+.hearts span:nth-child(4){left:50%;animation-delay:6s;}
+.hearts span:nth-child(5){left:65%;animation-delay:3s;}
+.hearts span:nth-child(6){left:80%;animation-delay:5s;}
+.hearts span:nth-child(7){left:90%;animation-delay:1s;}
+.hearts span:nth-child(8){left:96%;animation-delay:7s;}
+
+@keyframes float{
+
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.title{
+font-size:38px;
+}
+
+.subtitle{
+font-size:18px;
+}
+
+.heart,
+.heart::before,
+.heart::after{
+width:130px;
+height:130px;
+}
+
+.heart::before{
+top:-65px;
+}
+
+.heart::after{
+left:65px;
+}
+
+.heart{
+font-size:55px;
+}
+
+}
+/* =====================================================
+                BIRTHDAY PAGE
+===================================================== */
+
+.birthday-page{
+    background: linear-gradient(135deg,#ffd6e7,#ffc0cb,#ffe4ec);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    position:relative;
+}
+
+.birthday-container{
+    text-align:center;
+    z-index:5;
+    animation:fadeIn 1.5s;
+}
+
+.birthday-title{
+    font-family:'Pacifico',cursive;
+    color:#ff1493;
+    font-size:55px;
+    margin-bottom:15px;
+    text-shadow:2px 2px 8px white;
+}
+
+.birthday-subtitle{
+    color:#d63384;
+    font-size:22px;
+    margin-bottom:40px;
+}
+
+.cake-wrapper{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.candle{
+    width:12px;
+    height:60px;
+    background:white;
+    border-radius:10px;
+    position:relative;
+}
+
+.flame{
+    width:18px;
+    height:18px;
+    background:gold;
+    border-radius:50%;
+    position:absolute;
+    top:-18px;
+    left:50%;
+    transform:translateX(-50%);
+    animation:candleGlow .8s infinite alternate;
+}
+
+.cake{
+    font-size:170px;
+    animation:heartBeat 2s infinite;
+}
+
+.cake-name{
+    margin-top:15px;
+    margin-bottom:20px;
+    font-size:32px;
+    font-weight:bold;
+    color:#e91e63;
+}
+
+.next-btn{
+    display:inline-block;
+    margin-top:40px;
+    text-decoration:none;
+    background:#ff2d75;
+    color:white;
+    padding:15px 40px;
+    border-radius:50px;
+    font-size:22px;
+    font-weight:bold;
+    transition:.4s;
+    animation:pulseButton 1.5s infinite;
+    box-shadow:0 0 20px #ff69b4;
+}
+
+.next-btn:hover{
+    transform:scale(1.08);
+    background:#ff1493;
+}
+
+/* ===============================
+        BALLOONS
+================================ */
+
+.balloons{
+    position:absolute;
+    width:100%;
+    height:100%;
+    left:0;
+    top:0;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.balloons span{
+    position:absolute;
+    bottom:-150px;
+    font-size:60px;
+    animation:balloonFloat 10s linear infinite;
+}
+
+.balloons span:nth-child(1){
+    left:5%;
+    animation-delay:0s;
+}
+
+.balloons span:nth-child(2){
+    left:15%;
+    animation-delay:2s;
+}
+
+.balloons span:nth-child(3){
+    left:28%;
+    animation-delay:4s;
+}
+
+.balloons span:nth-child(4){
+    left:45%;
+    animation-delay:1s;
+}
+
+.balloons span:nth-child(5){
+    left:60%;
+    animation-delay:5s;
+}
+
+.balloons span:nth-child(6){
+    left:75%;
+    animation-delay:3s;
+}
+
+.balloons span:nth-child(7){
+    left:88%;
+    animation-delay:6s;
+}
+
+.balloons span:nth-child(8){
+    left:96%;
+    animation-delay:2s;
+}
+/* =====================================================
+                MEMORIES PAGE
+===================================================== */
+
+.memories-page{
+    background:linear-gradient(135deg,#ffd6e7,#ffc0cb,#ffe4ec);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.memory-container{
+    width:90%;
+    max-width:1200px;
+    text-align:center;
+    animation:fadeIn 1.5s;
+}
+
+.memory-title{
+    font-family:'Pacifico',cursive;
+    font-size:50px;
+    color:#ff1493;
+    margin-bottom:40px;
+}
+
+/* ===============================
+          PHOTO GALLERY
+================================ */
+
+/* ===============================
+      FULL SCREEN PHOTO SLIDESHOW
+================================ */
+
+.memories-page{
+    background:#000;
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+
+.memory-container{
+    width:100%;
+    height:100vh;
+    text-align:center;
+    position:relative;
+}
+
+
+.memory-title{
+    position:absolute;
+    top:30px;
+    width:100%;
+    z-index:5;
+    color:white;
+    font-size:45px;
+}
+
+
+/* PHOTO AREA */
+
+.gallery{
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+
+.photo-card{
+    display:none;
+    width:100%;
+    height:100vh;
+    background:black;
+}
+
+
+.photo-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+
+/* NEXT BUTTON */
+
+.memory-container .next-btn{
+
+    position:absolute;
+    bottom:40px;
+    left:50%;
+    transform:translateX(-50%);
+
+    z-index:10;
+
+}
+
+/* ===============================
+         NEXT BUTTON
+================================ */
+
+.memory-container .next-btn{
+    margin-top:40px;
+}
+
+/* ===============================
+        MOBILE RESPONSIVE
+================================ */
+
+@media(max-width:768px){
+
+.memory-title{
+    font-size:34px;
+}
+
+.gallery{
+    grid-template-columns:1fr;
+    gap:18px;
+}
+
+.photo-card img{
+    height:250px;
+}
+
+.memory-container .next-btn{
+    font-size:18px;
+    padding:12px 30px;
+}
+
+}
+/* =====================================================
+                MESSAGE PAGE
+===================================================== */
+
+.message-page{
+    background:linear-gradient(135deg,#ffd6e7,#ffc0cb,#ffe4ec);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    position:relative;
+}
+
+.message-container{
+    width:90%;
+    max-width:900px;
+    text-align:center;
+    z-index:5;
+    animation:fadeIn 1.5s;
+}
+
+.message-title{
+    font-family:'Pacifico',cursive;
+    font-size:50px;
+    color:#ff1493;
+    margin-bottom:35px;
+}
+
+.message-box{
+    background:rgba(255,255,255,.95);
+    padding:35px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+    border:3px solid #ff69b4;
+}
+
+#typing-text{
+    font-size:22px;
+    color:#d63384;
+    line-height:1.9;
+    font-weight:500;
+    white-space:pre-line;
+    animation:fadeIn 2s;
+}
+
+.message-container .next-btn{
+    margin-top:35px;
+}
+
+/* Floating Hearts */
+
+.message-page .hearts{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.message-page .hearts span{
+    position:absolute;
+    bottom:-100px;
+    font-size:30px;
+    animation:float 10s linear infinite;
+}
+
+.message-page .hearts span:nth-child(1){left:8%;animation-delay:0s;}
+.message-page .hearts span:nth-child(2){left:20%;animation-delay:2s;}
+.message-page .hearts span:nth-child(3){left:35%;animation-delay:4s;}
+.message-page .hearts span:nth-child(4){left:50%;animation-delay:1s;}
+.message-page .hearts span:nth-child(5){left:65%;animation-delay:5s;}
+.message-page .hearts span:nth-child(6){left:78%;animation-delay:3s;}
+.message-page .hearts span:nth-child(7){left:90%;animation-delay:6s;}
+.message-page .hearts span:nth-child(8){left:97%;animation-delay:2s;}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.message-title{
+    font-size:34px;
+}
+
+.message-box{
+    padding:22px;
+}
+
+#typing-text{
+    font-size:18px;
+    line-height:1.7;
+}
+
+}
+/* =====================================================
+                THANK YOU PAGE
+===================================================== */
+
+.thankyou-page{
+    background:linear-gradient(135deg,#ffd6e7,#ffc0cb,#ffe4ec);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    position:relative;
+}
+
+.thankyou-container{
+    text-align:center;
+    z-index:10;
+    animation:fadeIn 2s;
+}
+
+.thankyou-title{
+    font-family:'Pacifico',cursive;
+    font-size:70px;
+    color:#ff1493;
+    text-shadow:0 0 15px #ffffff;
+    margin-bottom:20px;
+    animation:heartBeat 2s infinite;
+}
+
+.thankyou-text{
+    font-size:24px;
+    color:#d63384;
+    margin-bottom:15px;
+}
+
+.made-with{
+    font-size:22px;
+    color:#ff2d75;
+    font-weight:bold;
+    margin-top:20px;
+}
+
+.end-heart{
+    font-size:80px;
+    margin-top:30px;
+    animation:heartBeat 1.5s infinite;
+}
+
+/* Floating Hearts */
+
+.thankyou-page .hearts{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.thankyou-page .hearts span{
+    position:absolute;
+    bottom:-100px;
+    font-size:35px;
+    animation:float 12s linear infinite;
+}
+
+.thankyou-page .hearts span:nth-child(1){left:5%;animation-delay:0s;}
+.thankyou-page .hearts span:nth-child(2){left:18%;animation-delay:2s;}
+.thankyou-page .hearts span:nth-child(3){left:32%;animation-delay:4s;}
+.thankyou-page .hearts span:nth-child(4){left:47%;animation-delay:1s;}
+.thankyou-page .hearts span:nth-child(5){left:63%;animation-delay:5s;}
+.thankyou-page .hearts span:nth-child(6){left:78%;animation-delay:3s;}
+.thankyou-page .hearts span:nth-child(7){left:90%;animation-delay:6s;}
+.thankyou-page .hearts span:nth-child(8){left:97%;animation-delay:2s;}
+
+/* Mobile Responsive */
+
+@media(max-width:768px){
+
+    .thankyou-title{
+        font-size:42px;
+    }
+
+    .thankyou-text{
+        font-size:18px;
+    }
+
+    .made-with{
+        font-size:18px;
+    }
+
+    .end-heart{
+        font-size:60px;
+    }
+}
